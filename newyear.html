@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year 2026</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      background:radial-gradient(circle at top,#0d47a1,#000);
+      font-family:Arial, sans-serif;
+      color:#fff;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+    }
+    h1{
+      font-size:40px;
+      letter-spacing:3px;
+      margin-bottom:6px;
+      text-shadow:0 0 12px #fff,0 0 30px #ffeb3b;
+      animation:glow 2s ease-in-out infinite alternate;
+      position:relative;
+      z-index:2;
+    }
+    h2{
+      font-size:30px;
+      color:#80d8ff;
+      margin-bottom:10px;
+      position:relative;
+      z-index:2;
+    }
+    p{
+      font-size:15px;
+      margin-top:8px;
+      position:relative;
+      z-index:2;
+    }
+    .from{
+      margin-top:10px;
+      font-size:14px;
+      opacity:0.9;
+    }
+
+    .star{
+      position:absolute;
+      width:3px;height:3px;
+      border-radius:50%;
+      background:#fff;
+      box-shadow:0 0 6px #fff;
+      opacity:0.4;
+      animation:twinkle 2.5s ease-in-out infinite;
+    }
+    .fall-dot{
+      position:absolute;
+      width:4px;height:4px;
+      border-radius:50%;
+      background:#ffeb3b;
+      opacity:0.9;
+      animation:fall 5s linear infinite;
+    }
+    .burst{
+      position:absolute;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,0.8);
+      animation:burst 1.8s linear infinite;
+      opacity:0;
+    }
+    .card{
+      background:rgba(0,0,0,0.35);
+      padding:18px 24px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.35);
+      box-shadow:0 0 25px rgba(0,0,0,0.7);
+      max-width:360px;
+      position:relative;
+      z-index:2;
+    }
+
+    @keyframes twinkle{
+      0%,100%{opacity:0.2;transform:scale(0.9);}
+      50%{opacity:1;transform:scale(1.5);}
+    }
+    @keyframes fall{
+      0%{transform:translateY(-40px);opacity:1;}
+      100%{transform:translateY(120vh);opacity:0;}
+    }
+    @keyframes burst{
+      0%{transform:scale(0);opacity:1;}
+      100%{transform:scale(1.6);opacity:0;}
+    }
+    @keyframes glow{
+      from{text-shadow:0 0 12px #fff,0 0 30px #ffeb3b;}
+      to  {text-shadow:0 0 20px #fff,0 0 55px #ff4081;}
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    for(let i=0;i<45;i++){
+      const s=document.createElement('div');
+      s.className='star';
+      s.style.left=Math.random()*100+'%';
+      s.style.top=Math.random()*45+'%';
+      s.style.animationDelay=(Math.random()*3)+'s';
+      document.body.appendChild(s);
+    }
+    const colors=['#ffeb3b','#ff80ab','#69f0ae','#40c4ff'];
+    for(let i=0;i<40;i++){
+      const d=document.createElement('div');
+      d.className='fall-dot';
+      d.style.left=Math.random()*100+'%';
+      d.style.animationDelay=(Math.random()*5)+'s';
+      d.style.background=colors[i%colors.length];
+      document.body.appendChild(d);
+    }
+    function addBurst(x,y,delay,color){
+      const b=document.createElement('div');
+      b.className='burst';
+      b.style.left=x+'%';
+      b.style.top=y+'%';
+      b.style.width='80px';
+      b.style.height='80px';
+      b.style.borderColor=color;
+      b.style.animationDelay=delay+'s';
+      document.body.appendChild(b);
+    }
+    addBurst(20,25,0.2,'#ffeb3b');
+    addBurst(70,30,0.8,'#ff80ab');
+    addBurst(50,18,1.4,'#69f0ae');
+  </script>
+
+  <div class="card">
+    <h1>HAPPY NEW YEAR</h1>
+    <h2>2026 🎆</h2>
+    <p>
+      Dear Friends,<br>
+      may this new year bring you<br>
+      peace, success and lots of happy moments.
+    </p>
+    <div class="from">
+      — With love, <b>Amit Maurya</b>
+    </div>
+  </div>
+
+</body>
+</html>
